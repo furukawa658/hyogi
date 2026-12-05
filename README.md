@@ -115,6 +115,7 @@ bun install --frozen-lockfile
 bun run test
 bun run typecheck
 bun run build
+bun run test:mcp
 bun run package
 ```
 

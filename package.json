@@ -109,6 +109,7 @@
     "build": "bun run build.ts",
     "typecheck": "tsc --noEmit",
     "test": "bun test",
+    "test:mcp": "node scripts/smoke-mcp.mjs",
     "package": "bun run build && vsce package --no-dependencies",
     "vscode:prepublish": "bun run build"
   },
