@@ -1,6 +1,8 @@
 [![Visual Studio Marketplace](https://img.shields.io/badge/VS%20Code-Marketplace-007ACC?logo=visualstudiocode&logoColor=white)](https://marketplace.visualstudio.com/items?itemName=ShunsukeF.hyogi) [![GitHub](https://img.shields.io/badge/GitHub-Repository-24292f?logo=github&logoColor=white)](https://github.com/furukawa658/hyogi) [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
 
-![Three AI agents convening around a decision console](https://raw.githubusercontent.com/furukawa658/hyogi/main/media/readme/hyogi-cover.jpg)
+![Hyogi turns repeated failed fixes into a bounded council decision](https://raw.githubusercontent.com/furukawa658/hyogi/main/media/readme/hyogi-demo.gif)
+
+Hyogi turns two failed attempts into a three-role decision that the coding agent can use immediately.
 
 A bounded council for the moment a coding agent should stop guessing and compare the next move.
 
