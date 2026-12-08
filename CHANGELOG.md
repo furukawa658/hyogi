@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.1.1
+
+- Refresh Marketplace display metadata, keywords, and discovery-focused README content.
+- Add the English and Japanese Quick Start, Before and After, structured output, and privacy sections.
+- Replace the Marketplace icon and README cover with the 4596.jpg council artwork.
+
 ## 0.1.0
 
 - Add the `convene_ai_council` VS Code Language Model Tool.

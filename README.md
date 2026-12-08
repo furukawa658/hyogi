@@ -1,35 +1,35 @@
 [![Visual Studio Marketplace](https://img.shields.io/badge/VS%20Code-Marketplace-007ACC?logo=visualstudiocode&logoColor=white)](https://marketplace.visualstudio.com/items?itemName=ShunsukeF.hyogi) [![GitHub](https://img.shields.io/badge/GitHub-Repository-24292f?logo=github&logoColor=white)](https://github.com/furukawa658/hyogi) [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
 
-![Hyogi - Autonomous AI Council](https://raw.githubusercontent.com/furukawa658/hyogi/main/media/readme/hyogi-cover.jpg)
+![Three AI agents convening around a decision console](https://raw.githubusercontent.com/furukawa658/hyogi/main/media/readme/hyogi-cover.jpg)
 
-Hyogi is an autonomous deliberation council that coding agents call when repeated fixes or architectural choices block implementation.
+A bounded council for the moment a coding agent should stop guessing and compare the next move.
 
-# Hyogi - Autonomous AI Council
+# Hyogi: AI Agent Circuit Breaker & Multi-Model Council (Copilot / MCP)
 
-For AI coding agents, Hyogi provides a circuit breaker before another speculative edit: two failed attempts, a major design fork, or an ambiguous specification can trigger a focused council and return one actionable decision.
+**For AI coding agents:** stop repeated failed fixes from becoming another speculative edit. Hyogi gives the agent one explicit `#convene_ai_council` tool call after two failed attempts, a major architecture fork, or an ambiguous requirement.
 
-When a Copilot Agent calls `#convene_ai_council`, Hyogi sends the blocker to three isolated roles, streams the discussion to a live side monitor, and returns only the decision, rationale, constraints, and ordered next steps to the calling agent.
+An Architect proposes an implementable route, a Critic tests risks and counterexamples, and a Facilitator returns one structured decision with rationale, constraints, and ordered next steps. The main agent receives the result; VS Code can stream the full discussion in a side monitor.
 
-Japanese: [README.ja.md](README.ja.md)
+Japanese: [README.ja.md](https://github.com/furukawa658/hyogi/blob/main/README.ja.md)
 
 ## Quick Start
 
-### VS Code and Copilot Agent
+### VS Code and GitHub Copilot Agent
 
-1. Install the extension:
+1. Install Hyogi.
 
    ```text
    ext install ShunsukeF.hyogi
    ```
 
-2. Run `Hyogi: Initialize Autonomous Council Rules` from the Command Palette and choose the workspace instruction files to update.
-3. Work in Copilot Agent mode. After two failed fixes, or at a major implementation fork, ask Copilot to use `#convene_ai_council`.
+2. Run `Hyogi: Initialize Autonomous Council Rules` from the Command Palette and select the workspace instruction files to update.
+3. Work in Copilot Agent mode. After two failed fixes or at a design fork, ask the agent to use `#convene_ai_council`.
 
-The VS Code path uses models already available through `vscode.lm`; it does not require a separate Hyogi API key.
+The VS Code path uses models already available through `vscode.lm`. Hyogi does not require a separate API key for this path.
 
 ### stdio MCP
 
-The bundled MCP server uses an OpenAI-compatible endpoint. Configure a local Ollama endpoint or a compatible hosted API.
+Hyogi also exposes a bundled stdio MCP server for MCP clients that can launch a local process. Configure an OpenAI-compatible endpoint, including a local Ollama endpoint.
 
 ```json
 {
@@ -46,7 +46,15 @@ The bundled MCP server uses an OpenAI-compatible endpoint. Configure a local Oll
 }
 ```
 
-For an authenticated hosted endpoint, set `HYOGI_API_KEY`. Hyogi reads secrets from the process environment and does not persist them.
+For an authenticated hosted endpoint, set `HYOGI_API_KEY`. Hyogi reads the value from the process environment and does not persist it.
+
+## Before And After
+
+**Without a circuit breaker:** the coding agent can repeat a nearby fix, add more local edits, and carry the whole debate into the main task context.
+
+**With Hyogi:** the agent sends the blocker, attempted approaches, and relevant constraints to one bounded three-role round, then continues from a single decision, explicit constraints, and an ordered plan.
+
+Hyogi reduces manual intervention at the point of a failed fix or design fork. It does not guarantee that a proposed fix is correct, and it does not claim a measured token or speed reduction.
 
 ## What The Council Returns
 
@@ -65,30 +73,40 @@ For an authenticated hosted endpoint, set `HYOGI_API_KEY`. Hyogi reads secrets f
 }
 ```
 
-## Workflow
+The tool accepts `stuckReason`, `attemptedOrOptions`, and optional `relevantCode`. The response is machine-readable guidance that the calling agent can apply immediately.
+
+## How It Works
 
 ```text
 Main coding agent
-  | repeated failure, architecture fork, or ambiguous requirement
+  | two failed attempts, architecture fork, or ambiguous requirement
   v
-Hyogi: convene_ai_council(stuckReason, attemptedOrOptions, relevantCode)
+#convene_ai_council(stuckReason, attemptedOrOptions, relevantCode)
   |
   |-- Architect proposes an implementable route
   |-- Critic checks risks, boundaries, and counterexamples
-  `-- Facilitator returns structured decision JSON
+  `-- Facilitator returns one structured decision
        |
-       |-- Live VS Code monitor shows the transcript
-       `-- Main agent receives decision, constraints, and next steps
+       |-- Live VS Code monitor can show the transcript
+       `-- Calling agent receives the decision, constraints, and next steps
 ```
 
-## Main Features
+## Key Features
 
-- **Agent-invoked deliberation:** Hyogi is a native VS Code Language Model Tool and an MCP tool, so the coding agent can call it without a human chat UI.
-- **Cross-model review when available:** Architect, Critic, and Facilitator are assigned from the models exposed by VS Code. Hyogi prefers different lineages for Architect and Critic and falls back cleanly when only one model is available.
-- **One-round isolation:** The council performs one bounded Architect-Critic-Facilitator round so failed speculation does not become an unbounded agent conversation.
-- **Idempotent circuit-breaker rules:** `hyogi.initRules` inserts or updates one managed block in `.github/copilot-instructions.md`, `AGENTS.md`, and `CLAUDE.md` without duplicating it.
-- **Optional ADR output:** `hyogi.autoExportAdr` can save the decision and complete transcript to the workspace `docs/adr/` directory.
-- **Live side monitor:** The monitor opens without taking editor focus and renders model output with `textContent`, not raw HTML.
+- **One bounded council round:** Architect, Critic, and Facilitator deliberate once, so a failed implementation does not become an unbounded agent conversation.
+- **Cross-model review when available:** Hyogi prefers different model lineages for Architect and Critic and falls back when only one model is available.
+- **Agent-native invocation:** Hyogi is a VS Code Language Model Tool and an MCP tool. The main coding agent calls it as a tool; it is not a separate human chat workflow.
+
+<details>
+<summary>Additional commands, automation, and output</summary>
+
+- `Hyogi: Open Council Monitor` opens the live side monitor without taking editor focus.
+- `Hyogi: Initialize Autonomous Council Rules` inserts or updates one managed block in `.github/copilot-instructions.md`, `AGENTS.md`, and `CLAUDE.md`.
+- `hyogi.autoExportAdr` can save the decision and transcript as an ADR; it is disabled by default.
+- `hyogi.adrDirectory` controls the workspace-relative ADR directory and defaults to `docs/adr`.
+- Webview output is rendered with `textContent`, not inserted as raw HTML.
+
+</details>
 
 ## Commands And Settings
 
@@ -100,13 +118,14 @@ Hyogi: convene_ai_council(stuckReason, attemptedOrOptions, relevantCode)
 | Setting | `hyogi.autoExportAdr` | Controls automatic ADR saving; default `false` |
 | Setting | `hyogi.adrDirectory` | Sets the workspace-relative ADR directory; default `docs/adr` |
 
-## Requirements And Privacy
+## Requirements, Privacy, And Limits
 
 - VS Code 1.105.0 or later.
-- The Language Model Tool path requires at least one VS Code language model and its provider consent.
-- The MCP path requires an OpenAI-compatible endpoint. Ollama can be used locally; hosted providers need their own API key and may send council prompts to that provider.
-- Hyogi does not include or persist API keys. It stores ADR files only when ADR export is enabled or explicitly requested.
-- Untrusted workspaces are not supported because the extension can write instruction and ADR files.
+- The Language Model Tool path requires at least one available VS Code language model and its provider consent.
+- The MCP path requires an OpenAI-compatible endpoint. Ollama can run locally; hosted providers receive the council prompts through their API and require their own credentials.
+- Hyogi does not bundle or persist API keys. It exports ADR files only when ADR export is enabled or explicitly requested.
+- Untrusted workspaces are not supported because Hyogi can write instruction and ADR files.
+- A council result is a proposal for the calling agent and is not proof that the selected fix is correct.
 
 ## Build From Source
 
@@ -121,6 +140,7 @@ bun run package
 
 ## Support And License
 
+- Marketplace: https://marketplace.visualstudio.com/items?itemName=ShunsukeF.hyogi
 - Issues: https://github.com/furukawa658/hyogi/issues
 - Changelog: [CHANGELOG.md](CHANGELOG.md)
 - License: [MIT](LICENSE)
