@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.1.2
+
+- Publish the first-view feature GIF in the Marketplace README.
+
 ## 0.1.1
 
 - Refresh Marketplace display metadata, keywords, and discovery-focused README content.
