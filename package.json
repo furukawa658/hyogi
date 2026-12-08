@@ -1,8 +1,8 @@
 {
   "name": "hyogi",
-  "displayName": "Hyogi - Autonomous AI Council",
-  "description": "Autonomous cross-model council and circuit breaker that AI coding agents invoke when stuck in fix loops or architectural forks.",
-  "version": "0.1.0",
+  "displayName": "Hyogi: AI Agent Circuit Breaker & Multi-Model Council (Copilot / MCP)",
+  "description": "Stop AI coding agents from looping on failed fixes. Autonomous Architect-Critic-Facilitator council for GitHub Copilot Agent, MCP, and OpenAI-compatible endpoints.",
+  "version": "0.1.1",
   "publisher": "ShunsukeF",
   "license": "MIT",
   "main": "./dist/extension.js",
@@ -14,20 +14,25 @@
   },
   "categories": [
     "AI",
+    "Programming Languages",
     "Other"
   ],
   "keywords": [
-    "ai",
+    "ai-agent",
+    "github-copilot",
+    "copilot-agent",
     "mcp",
-    "copilot",
+    "mcp-server",
+    "model-context-protocol",
     "multi-agent",
-    "autonomous-agent",
     "circuit-breaker",
-    "deliberation",
     "code-review",
-    "architecture",
-    "adr",
-    "llm"
+    "architecture-decision-records",
+    "software-architecture",
+    "ollama",
+    "openai-compatible",
+    "llm-tools",
+    "developer-tools"
   ],
   "repository": {
     "type": "git",
