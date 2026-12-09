@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.1.3
+
+- Replace the Marketplace icon with the new Hyogi artwork.
+- Make repeated Marketplace publishing idempotent when the version already exists.
+
 ## 0.1.2
 
 - Publish the first-view feature GIF in the Marketplace README.
