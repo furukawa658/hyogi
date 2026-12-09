@@ -27,6 +27,17 @@ jobs:
       - run: bun run build
       - run: bun run test:mcp
       - run: bunx vsce ls
-      - run: bunx vsce publish --no-dependencies
+      - name: Publish
         env:
           VSCE_PAT: ${{ secrets.VSCE_PAT }}
+        run: |
+          if output=$(bunx vsce publish --no-dependencies 2>&1); then
+            printf '%s\n' "$output"
+          else
+            printf '%s\n' "$output"
+            if [[ "$output" == *"already exists"* ]]; then
+              echo "Skipping already-published version"
+            else
+              exit 1
+            fi
+          fi
