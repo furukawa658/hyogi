@@ -6,6 +6,8 @@
 
 英語版: [README.md](README.md)
 
+> **新規導入:** `ShunsukeF.shintoghi`をインストールする。Hyogi、Shintoghi、ContextTrim、THINK-X-RAYを1つの拡張機能へまとめている。単独版は既存利用者向け互換リリースとして残す。`convene_ai_council`、コマンド、設定、MCP動作は変更しない。
+
 ## クイックスタート
 
 ### VS CodeとGitHub Copilot Agent

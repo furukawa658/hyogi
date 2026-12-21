@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.1.4
+
+- Mark this standalone extension as a compatibility release for existing Hyogi installations.
+- Direct new installations to `ShunsukeF.shintoghi`, which bundles Hyogi with Shintoghi, ContextTrim, and THINK-X-RAY in one extension.
+- Preserve `convene_ai_council`, commands, settings, and MCP behavior.
+
 ## 0.1.3
 
 - Replace the Marketplace icon with the new Hyogi artwork.
