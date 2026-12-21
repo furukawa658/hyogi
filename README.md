@@ -6,6 +6,8 @@ Hyogi turns two failed attempts into a three-role decision that the coding agent
 
 A bounded council for the moment a coding agent should stop guessing and compare the next move.
 
+> **New installations:** install `ShunsukeF.shintoghi`. It bundles Hyogi, Shintoghi, ContextTrim, and THINK-X-RAY in one extension. This standalone extension remains a compatibility release for existing users. `convene_ai_council`, commands, settings, and MCP behavior are unchanged.
+
 # Hyogi: AI Agent Circuit Breaker & Multi-Model Council (Copilot / MCP)
 
 **For AI coding agents:** stop repeated failed fixes from becoming another speculative edit. Hyogi gives the agent one explicit `#convene_ai_council` tool call after two failed attempts, a major architecture fork, or an ambiguous requirement.
