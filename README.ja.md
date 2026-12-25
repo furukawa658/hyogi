@@ -6,7 +6,7 @@
 
 英語版: [README.md](README.md)
 
-> **新規導入:** `ShunsukeF.shintoghi`をインストールする。Hyogi、Shintoghi、ContextTrim、THINK-X-RAYを1つの拡張機能へまとめている。単独版は既存利用者向け互換リリースとして残す。`convene_ai_council`、コマンド、設定、MCP動作は変更しない。
+> **新規導入:** `ShunsukeF.shintoghi`をインストールする。HyogiはAgent Guardians内でShintoghi、ContextTrim、THINK-X-RAYと一緒に保守される。単独版`ShunsukeF.hyogi`はMarketplaceで掲載終了済みで、既存インストールの互換IDだけを維持する。`convene_ai_council`、コマンド、設定、MCP動作は変更しない。
 
 ## クイックスタート
 
@@ -15,7 +15,7 @@
 1. 拡張機能をインストールする
 
    ```text
-   ext install ShunsukeF.hyogi
+   ext install ShunsukeF.shintoghi
    ```
 
 2. コマンドパレットから `Hyogi: Initialize Autonomous Council Rules` を実行し、更新対象の指示ファイルを選ぶ
@@ -81,7 +81,7 @@ Hyogiは修正の正しさや性能改善を保証しない。結果を検証し
 
 ## 問合せ先
 
-- Marketplace: https://marketplace.visualstudio.com/items?itemName=ShunsukeF.hyogi
+- Marketplace: https://marketplace.visualstudio.com/items?itemName=ShunsukeF.shintoghi
 - Issue: https://github.com/furukawa658/hyogi/issues
 - 変更履歴: [CHANGELOG.md](CHANGELOG.md)
 - ライセンス: [MIT](LICENSE)

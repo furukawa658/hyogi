@@ -1,4 +1,4 @@
-[![Visual Studio Marketplace](https://img.shields.io/badge/VS%20Code-Marketplace-007ACC?logo=visualstudiocode&logoColor=white)](https://marketplace.visualstudio.com/items?itemName=ShunsukeF.hyogi) [![GitHub](https://img.shields.io/badge/GitHub-Repository-24292f?logo=github&logoColor=white)](https://github.com/furukawa658/hyogi) [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
+[![Visual Studio Marketplace](https://img.shields.io/badge/VS%20Code-Install%20Agent%20Guardians-007ACC?logo=visualstudiocode&logoColor=white)](https://marketplace.visualstudio.com/items?itemName=ShunsukeF.shintoghi) [![GitHub](https://img.shields.io/badge/GitHub-Repository-24292f?logo=github&logoColor=white)](https://github.com/furukawa658/hyogi) [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
 
 ![Hyogi turns repeated failed fixes into a bounded council decision](https://raw.githubusercontent.com/furukawa658/hyogi/main/media/readme/hyogi-demo.gif)
 
@@ -6,7 +6,7 @@ Hyogi turns two failed attempts into a three-role decision that the coding agent
 
 A bounded council for the moment a coding agent should stop guessing and compare the next move.
 
-> **New installations:** install `ShunsukeF.shintoghi`. It bundles Hyogi, Shintoghi, ContextTrim, and THINK-X-RAY in one extension. This standalone extension remains a compatibility release for existing users. `convene_ai_council`, commands, settings, and MCP behavior are unchanged.
+> **New installations:** install `ShunsukeF.shintoghi`. Hyogi is maintained there with Shintoghi, ContextTrim, and THINK-X-RAY. The standalone `ShunsukeF.hyogi` Marketplace listing is no longer published; existing installations keep their compatibility IDs. `convene_ai_council`, commands, settings, and MCP behavior are unchanged.
 
 # Hyogi: AI Agent Circuit Breaker & Multi-Model Council (Copilot / MCP)
 
@@ -20,10 +20,10 @@ Japanese: [README.ja.md](https://github.com/furukawa658/hyogi/blob/main/README.j
 
 ### VS Code and GitHub Copilot Agent
 
-1. Install Hyogi.
+1. Install Agent Guardians, which includes Hyogi.
 
    ```text
-   ext install ShunsukeF.hyogi
+   ext install ShunsukeF.shintoghi
    ```
 
 2. Run `Hyogi: Initialize Autonomous Council Rules` from the Command Palette and select the workspace instruction files to update.
@@ -144,7 +144,7 @@ bun run package
 
 ## Support And License
 
-- Marketplace: https://marketplace.visualstudio.com/items?itemName=ShunsukeF.hyogi
+- Install Agent Guardians: https://marketplace.visualstudio.com/items?itemName=ShunsukeF.shintoghi
 - Issues: https://github.com/furukawa658/hyogi/issues
 - Changelog: [CHANGELOG.md](CHANGELOG.md)
 - License: [MIT](LICENSE)
